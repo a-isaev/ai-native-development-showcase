@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "reviewDate": "2026-11-26",
+  "reviewer": "Demo reviewer",
+  "allowedRights": {"Analyst": ["read"]},
+  "employees": [
+    {"id": "e1", "name": "Demo Employee One", "role": "Analyst"},
+    {"id": "e2", "name": "Demo Employee Two", "role": "Analyst"}
+  ],
+  "assignments": [
+    {"id": "a1", "employeeId": "e1", "resource": "Demo Catalog", "right": "read", "expiresOn": "2026-11-26"},
+    {"id": "a2", "employeeId": "e1", "resource": "Demo Archive", "right": "read", "expiresOn": "2026-11-25"},
+    {"id": "a3", "employeeId": "e2", "resource": "Demo Catalog", "right": "write", "expiresOn": null},
+    {"id": "a4", "employeeId": "e2", "resource": "Demo Archive", "right": "admin", "expiresOn": "2026-11-25"}
+  ]
+}
