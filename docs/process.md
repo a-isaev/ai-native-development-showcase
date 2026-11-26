@@ -40,3 +40,77 @@ it to its actual reviewer. Keep private chat transcripts out of the repo.
   synthetic scenarios and ignore rules. A pattern scan and manual review found
   no secrets, private paths, or private project material in the baseline.
   Gitleaks was unavailable.
+
+- Created the authorized local baseline commit `2e42b19` and the three
+  agent worktrees. Verified that A, B, and C start at that commit, each on
+  its assigned branch with a clean working tree. No agent sessions started.
+
+## 2026-11-26 — parallel Codex sessions started
+
+- The owner confirmed that three separate Codex sessions were launched in
+  parallel in their assigned Git worktrees and that each agent received its
+  task. A owns domain rules and reporting, B owns the Flutter interface, and C
+  owns persistence, testing, and CI/CD.
+- The integrator is awaiting results and questions from the three sessions.
+
+## 2026-11-26 — review and integration
+
+- The owner reported that the three separately launched Codex sessions had
+  finished. A reported four passing domain tests, B three passing widget
+  tests, and C five passing storage tests plus a successful Web build. B and
+  C explicitly left browser acceptance pending. All three reported no open
+  questions about the shared contract.
+- The integrator inspected the worktrees independently. Each still started
+  from the shared baseline and none had tracked edits. There were 2, 8 and 2
+  new files in A, C and B respectively, all within their assigned boundaries.
+  Review covered the expiry boundary, journal append order, CSV quoting and
+  formula prefixes, storage failure handling, UI state and workflow permissions.
+  Manual inspection and a pattern scan found no private project material or
+  recognizable secrets in the contributions.
+- The owner authorized separate local contribution commits. The integrator
+  committed A (`6f82a56`), C (`7367580`) and B (`c2b018f`), then merged
+  them into main in that order without conflicts. The agent worktrees remain
+  available. The stored commits represent Codex session contributions.
+- The integrator wired the three components, added browser download, extended
+  the report with completion and assignment results, and added an integrated
+  failure test. The shared contract did not need to change. Application state
+  updates only after persistence succeeds.
+- The initial browser scenario passed. The expanded narrow-screen scenario
+  exposed a test assumption about the report button remaining mounted during
+  scrolling. The test now scrolls back to it before opening the report.
+- Dependency resolution, formatting and static analysis passed. All 13 unit
+  and widget tests passed, including the integrated write-failure case.
+  Both workflow files parsed as YAML.
+- The expanded Chrome integration test passed at 420 logical pixels. It
+  exercised empty-comment rejection, saving, restoration after remount,
+  chronological append history, revised totals and reset. Chrome downloaded
+  a real CSV file. A local parser verified all four rows, the expected
+  rejected status and the protected formula-like comment containing a comma
+  and quotes.
+- The release Web build passed with the repository base path. Flutter's
+  icon tree-shaker reported a missing Cupertino icon font referenced by the
+  compiled framework. The project declares Material icons. If the Cupertino
+  glyphs need to ship, declare `cupertino_icons` and verify the rebuilt assets.
+- A pattern scan of 32 publishable files passed. GitHub Actions, Pages and the
+  owner's manual acceptance are pending. The integration changes and this
+  entry are in the integrator's working copy.
+
+## 2026-11-26 — owner acceptance
+
+- The owner personally completed all 12 acceptance scenarios and reported
+  no findings: appearance, filtering, business rules, comment validation,
+  saving a decision, decision history, report and statistics, CSV export,
+  restoration after reloading the page, revising a decision, responsive
+  layout, and canceling and confirming a reset.
+
+## 2026-11-26 — portfolio preparation
+
+- The integrator prepared the English and Russian READMEs, a delivery case
+  study, and two screenshots of the running release build in Chrome.
+- Adding the Cupertino icon font dependency resolved the previous build
+  warning. Formatting, analysis, all 13 unit and widget tests, the Chrome
+  integration scenario and the release Web build passed again.
+- The integrator checked the publication candidates and local Git objects
+  for secret patterns, personal contact information, private paths and
+  restricted material. A Git identity metadata issue remains to be resolved
+  before publishing the history. No push or deployment was performed.

@@ -8,12 +8,15 @@ The paths below are relative to the root of the demonstration repository.
    contains the full baseline. Obtain separate approval for that commit.
 2. If the worktrees have not already been created, run these commands from
    the project root after the baseline commit exists.
-   Run each command once. Each worktree starts at the same HEAD.
+   Select the original baseline commit (the commit titled
+   “Prepare Access Review development baseline”). All three worktrees must
+   use that same commit, even when reproducing the process from a later main.
 
    ```sh
-   git worktree add -b agent/a-domain .worktrees/a-domain HEAD
-   git worktree add -b agent/b-ui .worktrees/b-ui HEAD
-   git worktree add -b agent/c-delivery .worktrees/c-delivery HEAD
+   baseline=$(git log --format=%H --fixed-strings --grep="Prepare Access Review development baseline" main)
+   git worktree add -b agent/a-domain .worktrees/a-domain "$baseline"
+   git worktree add -b agent/b-ui .worktrees/b-ui "$baseline"
+   git worktree add -b agent/c-delivery .worktrees/c-delivery "$baseline"
    ```
 3. Start three separate Codex chats, each with its existing worktree as the
    local working folder. Use the prompts below. With the Codex CLI, change to

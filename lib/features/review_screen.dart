@@ -102,10 +102,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   void _showReport() {
     final summary = widget.view.summary;
+    final total = summary.pending + summary.approved + summary.rejected;
+    final completed = summary.approved + summary.rejected;
+    final percentage = total == 0 ? 0 : (100 * completed / total).round();
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Review report'),
+        scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,6 +117,13 @@ class _ReviewScreenState extends State<ReviewScreen> {
             Text('Pending: ${summary.pending}'),
             Text('Approved: ${summary.approved}'),
             Text('Rejected: ${summary.rejected}'),
+            Text('Completed: $completed of $total ($percentage%)'),
+            const Divider(),
+            for (final row in widget.view.rows)
+              Text(
+                '${row.employee.name} · ${row.assignment.resource} · '
+                '${row.assignment.right} · ${_statusLabel(row.status)}',
+              ),
           ],
         ),
         actions: [
