@@ -120,3 +120,14 @@ it to its actual reviewer. Keep private chat transcripts out of the repo.
 - The initial push to main started CI. Dependency resolution, formatting,
   static analysis, tests and the release Web build all passed.
   [CI run](https://github.com/a-isaev/ai-native-development-showcase/actions/runs/45868501552)
+
+## Public demo verification
+
+- The owner configured GitHub Pages and ran the deployment workflow. The
+  deployment completed successfully. The published HTML, JavaScript, font
+  manifest and synthetic fixture were accessible.
+- In a clean Chrome profile, the integrator confirmed comment validation,
+  decision persistence after a full page reload, decision history, and the report
+  showing one rejected assignment out of four. Chrome downloaded the CSV, and
+  the file contained four assignments and a protected formula-like comment.
+  [Live Demo](https://a-isaev.github.io/ai-native-development-showcase/) · [Deployment run](https://github.com/a-isaev/ai-native-development-showcase/actions/runs/45872846998)
