@@ -114,3 +114,9 @@ it to its actual reviewer. Keep private chat transcripts out of the repo.
   for secret patterns, personal contact information, private paths and
   restricted material. A Git identity metadata issue remains to be resolved
   before publishing the history. No push or deployment was performed.
+
+## First public CI run
+
+- The initial push to main started CI. Dependency resolution, formatting,
+  static analysis, tests and the release Web build all passed.
+  [CI run](https://github.com/a-isaev/ai-native-development-showcase/actions/runs/45868501552)

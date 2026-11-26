@@ -77,7 +77,7 @@ flutter drive -d web-server --browser-name=chrome --headless \
 
 - The local suite passed 13 unit and widget tests. The Chrome scenario covered validation, history, persistence, reporting and reset at a narrow width. The downloaded CSV was parsed independently.
 - I completed all 12 manual acceptance scenarios without findings, including a full page reload, responsive layout, and cancellation and confirmation of reset.
-- [CI](.github/workflows/ci.yml) defines formatting, analysis, tests and Web build. The [Pages workflow](.github/workflows/pages.yml) is manually triggered and builds for the repository's base path. Both workflows are prepared. GitHub Actions and Pages have yet to run.
+- [CI](.github/workflows/ci.yml) defines formatting, analysis, tests and Web build. The [Pages workflow](.github/workflows/pages.yml) is manually triggered and builds for the repository's base path. The first CI run passed. Pages deployment is pending. [CI run](https://github.com/a-isaev/ai-native-development-showcase/actions/runs/45868501552)
 - The demo uses fictional data and stores decisions per browser origin. It has no server, authentication or corporate integration.
 
 Expected Pages URL after deployment is `https://a-isaev.github.io/ai-native-development-showcase/`. In the target repository, select **GitHub Actions** as the Pages build source before dispatching the workflow.

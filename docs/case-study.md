@@ -49,7 +49,7 @@ the running product, including recovery after a full page reload.
 ## Outcome
 
 The locally accepted Flutter Web build accompanies a reproducible set of
-requirements, contracts, task cards, tests and decision records. GitHub Actions
-and GitHub Pages are pending their first run.
+requirements, contracts, task cards, tests and decision records. The first GitHub Actions CI run passed. Pages deployment is pending.
+[CI run](https://github.com/a-isaev/ai-native-development-showcase/actions/runs/45868501552)
 
 [Development record](process.md) · [Contract](contracts.md) · [Task cards](session-launch.md)
